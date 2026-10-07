@@ -10,7 +10,8 @@ env exists netboot || setenv netboot 1
 if test "\${netboot}" -eq 1; then
     env exists netboot_server_ip || setenv netboot_server_ip ${NETBOOT_SERVER_IP}
     env exists netboot_server_subdir || setenv netboot_server_subdir ${NETBOOT_SERVER_SUBDIR}
-    env exists bootargs || setenv bootargs "console=ttyS0,921600 root=/dev/nfs rw nfsroot=\${netboot_server_ip}:\${netboot_server_subdir}/,vers=4,proto=tcp ip=dhcp rootwait"
+    env exists netboot_bootargs || setenv netboot_bootargs "console=ttyS0,921600 root=/dev/nfs rw nfsroot=\${netboot_server_ip}:\${netboot_server_subdir}/,vers=4,proto=tcp ip=dhcp rootwait"
+    setenv bootargs "\${bootargs} \${netboot_bootargs}"
     setenv autoload no
     dhcp
     setenv serverip \${netboot_server_ip}
