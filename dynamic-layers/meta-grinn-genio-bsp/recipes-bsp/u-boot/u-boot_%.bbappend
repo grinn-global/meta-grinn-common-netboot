@@ -1,6 +1,6 @@
 inherit grinn-netboot
 
-SRC_URI:append = " file://boot.script;subdir=orig"
+SRC_URI:append:grinn-genio-som = " file://boot.script;subdir=orig"
 
 do_configure:append:grinn-genio-som() {
     grinn_validate_netboot_env
