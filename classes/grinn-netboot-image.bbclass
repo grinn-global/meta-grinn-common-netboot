@@ -20,6 +20,8 @@ do_grinn_netboot_image_deploy() {
     rm -rf "${GRINN_NETBOOT_DEPLOY_DIR}"
     install -d "${GRINN_NETBOOT_DEPLOY_DIR}/tftp" "${GRINN_NETBOOT_DEPLOY_DIR}/nfs"
 
+    cd "${DEPLOY_DIR_IMAGE}" || bbfatal "Cannot access netboot artifacts: ${DEPLOY_DIR_IMAGE}"
+
     grinn_netboot_link_artifacts "${GRINN_NETBOOT_DEPLOY_DIR}/tftp" ${GRINN_NETBOOT_TFTP_ARTIFACTS}
     grinn_netboot_link_artifacts "${GRINN_NETBOOT_DEPLOY_DIR}/nfs" ${GRINN_NETBOOT_NFS_ARTIFACTS}
 }
