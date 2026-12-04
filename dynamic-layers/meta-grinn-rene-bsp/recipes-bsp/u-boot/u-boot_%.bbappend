@@ -24,10 +24,8 @@ netboot_apply_dtbo=
         fdt apply \${fdtoverlay_addr_r} || exit 1;
     done
 netboot_load_firmware=
-    if env exists load_opencva; then
-        tftpboot \${ocaaddr} \${netboot_server_subdir}/\${ocabin} &&
-        tftpboot \${codaddr} \${netboot_server_subdir}/\${codbin};
-    else true; fi
+    tftpboot \${ocaaddr} \${netboot_server_subdir}/\${ocabin} || true;
+    tftpboot \${codaddr} \${netboot_server_subdir}/\${codbin} || true
 netboot_run=
     run netboot_setup_net && run netboot_set_bootargs &&
     run netboot_load_firmware && run netboot_load_kernel &&
